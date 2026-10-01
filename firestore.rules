@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return true; // Admin dashboard mode enabled for management & demo access
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 1. Config / Settings
+    match /config/{settingsId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 2. Games
+    match /games/{gameId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 3. Gallery
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 4. Bookings
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // 5. Contact Messages
+    match /messages/{messageId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+
+    // 6. Newsletter Subscribers
+    match /subscribers/{subscriberId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+
+    // 7. FAQs
+    match /faq/{faqId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 8. Reviews / Testimonials
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 9. Hardware Units (PCs & PS5s)
+    match /pcs/{pcId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+    match /ps5s/{ps5Id} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 10. Coupons & Discounts
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 11. Audit Logs
+    match /audit_logs/{logId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // 12. System Settings & Analytics
+    match /analytics/{analyticId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+  }
+}
+

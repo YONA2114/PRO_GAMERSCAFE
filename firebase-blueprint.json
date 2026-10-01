@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "CafeConfig": {
+      "title": "CafeConfig",
+      "description": "General settings and prices for the gaming lounge",
+      "type": "object",
+      "properties": {
+        "pcPrice": { "type": "number" },
+        "ps5Price": { "type": "number" },
+        "totalPCs": { "type": "number" },
+        "totalPS5s": { "type": "number" },
+        "availableSlots": { "type": "array" }
+      },
+      "required": ["pcPrice", "ps5Price", "totalPCs", "totalPS5s", "availableSlots"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "A game available in the lounge library",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "genre": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "genre", "image"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "An image item displayed in the lounge gallery",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "required": ["url", "category", "title"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A slot booking entry made by a user",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "platform": { "type": "string" },
+        "players": { "type": "number" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "hours": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["bookingId", "name", "mobile", "platform", "players", "date", "timeSlot", "hours", "totalAmount", "status"]
+    }
+  },
+  "firestore": {
+    "config/{settingsId}": {
+      "schema": "CafeConfig",
+      "description": "Lounge configuration settings"
+    },
+    "games/{gameId}": {
+      "schema": "Game",
+      "description": "Lounge game list"
+    },
+    "gallery/{galleryId}": {
+      "schema": "GalleryItem",
+      "description": "Lounge gallery photos"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Customer reservations"
+    }
+  }
+}

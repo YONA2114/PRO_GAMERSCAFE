@@ -1,0 +1,6 @@
+{
+  "name": "Pro Gamers Cafe",
+  "description": "Premium modern gaming cafe and esports lounge in Navi Mumbai. High-performance RTX gaming PCs, PS5, real-time slot bookings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
